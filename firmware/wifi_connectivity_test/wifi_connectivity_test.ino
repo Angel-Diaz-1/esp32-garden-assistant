@@ -128,10 +128,10 @@ unsigned long temperatureConversionStartedAt = 0;
 // GPIO34 is ADC1, which remains usable with Wi-Fi. No MOSFET is needed.
 constexpr uint8_t kMoisturePin = 34;
 constexpr unsigned long kMoistureIntervalMs = 2000;
-// Replace -1 with measurements from your own dry/wet soil at 3.3 V.
-// Until calibrated, expose raw ADC data rather than inventing a percentage.
-constexpr int kMoistureDryRaw = -1;
-constexpr int kMoistureWetRaw = -1;
+// User-measured references for this probe/soil: dry 2700, wet 1300.
+// Recalibrate if the probe, soil, supply voltage, or wiring changes.
+constexpr int kMoistureDryRaw = 2700;
+constexpr int kMoistureWetRaw = 1300;
 bool moistureAvailable = false;
 int moistureRaw = 0;
 float moisturePercent = 0.0f;
