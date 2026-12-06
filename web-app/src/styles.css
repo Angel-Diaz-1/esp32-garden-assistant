@@ -167,3 +167,29 @@ button:disabled { opacity: .65; cursor: wait; }
   background: var(--text);
 }
 .theme-toggle[aria-pressed="true"] .theme-switch::before { transform: translateX(14px); }
+
+/* Outdoor mode allocates exactly half the desktop viewport to weather. */
+body.outdoor-mode { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; padding: 0; }
+body.outdoor-mode .watering-card { justify-self: center; align-self: center; }
+.weather-panel { position: sticky; top: 0; width: 100%; height: 100vh; height: 100svh; display: flex; flex-direction: column; min-width: 0; border-left: 1px solid var(--border); background: var(--input-background); }
+.weather-panel[hidden] { display: none; }
+.weather-summary { padding: 20px 24px 8px; }
+.weather-summary h2 { margin: 8px 0; font-family: Georgia, serif; font-size: clamp(24px, 3vw, 34px); font-weight: 400; }
+#weather-conditions, #weather-message { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.weather-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0; }
+.weather-metrics dt { font-size: 14px; color: var(--muted); }
+.weather-metrics dd { margin: 6px 0 0; font-weight: 600; font-size: 18px; }
+.weather-map-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 24px 14px; font-size: 14px; }
+#weather-layer { min-height: 40px; padding: 6px 12px; border: 1px solid var(--input-border); border-radius: 8px; color: var(--text); background: var(--input-background); font: inherit; }
+.weather-map-frame { flex: 1; min-height: 220px; background: var(--secondary); }
+#weather-map { display: block; width: 100%; height: 100%; min-height: 220px; border: 0; }
+.weather-credit { margin: 0; padding: 10px 24px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.weather-credit a { color: var(--text); }
+#weather-updated { font-size: 12px; margin-bottom: 0; }
+#weather-load { width: 100%; margin-bottom: 14px; font-size: 16px; }
+@media (max-width: 900px) {
+  body.outdoor-mode { grid-template-columns: minmax(0, 1fr); }
+  .weather-panel { position: relative; height: auto; border-left: 0; border-top: 1px solid var(--border); }
+  .weather-map-frame, #weather-map { height: 55vh; height: 55svh; min-height: 320px; }
+}
+@media (max-height: 700px) and (min-width: 901px) { .weather-panel { position: relative; height: auto; } .weather-map-frame, #weather-map { height: 50vh; min-height: 300px; } }

@@ -103,6 +103,7 @@ plantTypeToggle.addEventListener('click', () => {
   outdoorSettings.hidden = !isOutdoorPlant;
   zipCodeInput.required = isOutdoorPlant && waterSavingToggle.checked;
   wateringStatus.textContent = `${isOutdoorPlant ? 'Outdoor' : 'Indoor'} plant selected.`;
+  if (typeof setOutdoorWeatherMode === 'function') setOutdoorWeatherMode(isOutdoorPlant);
 });
 
 waterSavingToggle.addEventListener('change', () => {

@@ -13,7 +13,9 @@
     <script src="./src/temperature.js" defer></script>
     <script src="./src/moisture.js" defer></script>
     <script src="./src/board-status.js" defer></script>
+    <script src="./src/weather-client.js" defer></script>
     <script src="./src/app.js" defer></script>
+    <script src="./src/weather.js" defer></script>
   </head>
   <body>
     <main class="watering-card" aria-labelledby="page-title">
@@ -29,7 +31,7 @@
       <form id="board-form" class="board-settings">
         <label for="board-address">ESP32 IP address</label>
         <button id="privacy-toggle" class="privacy-toggle" type="button" aria-pressed="false" aria-controls="board-address">Hide IP address</button>
-        <input id="board-address" type="text" value="10.0.0.44" required
+        <input id="board-address" type="text" placeholder="Enter your ESP32 IP address" required
           autocomplete="off" spellcheck="false" aria-describedby="board-help" />
         <button type="submit" class="plant-type-toggle">Connect board</button>
         <p id="board-help" class="field-help">Use the IP shown in Serial Monitor. Stay on the same Wi-Fi and allow local-network access when prompted.</p>
@@ -54,6 +56,7 @@
         <label class="field-label" for="zip-code">Plant ZIP code</label>
         <input id="zip-code" name="zip-code" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="e.g. 90210" aria-describedby="zip-help" />
         <p id="zip-help" class="field-help">US ZIP code, used to check current local rain.</p>
+        <button id="weather-load" class="plant-type-toggle" type="button">Show local weather</button>
         <label class="saving-option" for="water-saving-toggle">
           <input id="water-saving-toggle" type="checkbox" />
           <span>Water-saving mode</span>
@@ -67,5 +70,28 @@
       <!-- Live status announces click feedback to screen readers without moving focus. -->
       <p id="watering-status" class="status" role="status" aria-live="polite">Connect your ESP32 to control the pump. Keep the pump submerged.</p>
     </main>
+    <aside id="weather-panel" class="weather-panel" aria-labelledby="weather-location" hidden>
+      <div class="weather-summary">
+        <p class="eyebrow">OUTDOOR CONDITIONS</p>
+        <h2 id="weather-location">Outdoor weather</h2>
+        <p id="weather-conditions">Enter your plant ZIP code to load local conditions.</p>
+        <dl class="weather-metrics">
+          <div><dt>Air temperature</dt><dd id="weather-temperature">—</dd></div>
+          <div><dt>Humidity</dt><dd id="weather-humidity">—</dd></div>
+          <div><dt>Precipitation</dt><dd id="weather-precipitation">—</dd></div>
+          <div><dt>Wind</dt><dd id="weather-wind">—</dd></div>
+        </dl>
+        <p id="weather-message" role="status" aria-live="polite">Showing the US map overview. Choose a ZIP code for local weather.</p>
+        <p id="weather-updated" class="field-help"></p>
+      </div>
+      <div class="weather-map-heading">
+        <label for="weather-layer">Forecast map layer</label>
+        <select id="weather-layer"><option value="rain">Rain forecast</option><option value="temp">Temperature</option><option value="wind">Wind</option></select>
+      </div>
+      <div class="weather-map-frame">
+        <iframe id="weather-map" title="United States weather forecast overview" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="weather-credit">Conditions: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · ZIP lookup: <a href="https://www.zippopotam.us/" target="_blank" rel="noopener noreferrer">Zippopotam.us</a> · Forecast map: <a href="https://www.windy.com/" target="_blank" rel="noopener noreferrer">Windy</a>. Map forecasts may differ from current conditions. If the map is blocked, open Windy directly.</p>
+    </aside>
   </body>
 </html>
