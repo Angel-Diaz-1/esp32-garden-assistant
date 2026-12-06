@@ -24,10 +24,12 @@ Serial Monitor and the board-local page also show moisture. Raw ADC values are *
 
 ## Calibrate for relative moisture percentage
 
+The current sketch uses your measured references: **2700 = dry (0%)**, **1300 = wet (100%)**. A raw reading of **2000 corresponds to 50%** relative moisture. These references apply to the measured probe/soil setup; repeat calibration if those conditions change.
+
 1. Power the sensor from 3V3 with its final wiring. Put the sensing paddle in representative **dry soil** and note the stable raw value from the website or Serial Monitor.
 2. Water the same type of soil thoroughly, let excess water drain, and record the **wet-soil** raw value. Keep electronics dry. Do not assume every sensor's reading increases with moisture.
-3. Near the top of the sketch, replace `kMoistureDryRaw = -1` and `kMoistureWetRaw = -1` with your measured values. Both must be between 1 and 4094 and differ by at least 100 counts to avoid a noise-sensitive calibration. If they are too close, check insertion depth, supply, and sensor operation.
-4. Upload again and repeat Wi-Fi setup. The website now displays **relative moisture %**, with dry = 0% and wet = 100%, clamped to that interval. This works with either increasing or decreasing sensor output. It is a two-point relative soil index, not laboratory volumetric water content; recalibrate for a different soil, probe, or power/wiring arrangement.
+3. Near the top of the sketch, set `kMoistureDryRaw` and `kMoistureWetRaw` to the measured values (currently 2700 and 1300). Both must be between 1 and 4094 and differ by at least 100 counts to avoid a noise-sensitive calibration. If they are too close, check insertion depth, supply, and sensor operation.
+4. Upload again. Saved Wi-Fi settings reconnect automatically; complete setup only if prompted. The website now displays **relative moisture %**, with dry = 0% and wet = 100%, clamped to that interval. This works with either increasing or decreasing sensor output. It is a two-point relative soil index, not laboratory volumetric water content; recalibrate for a different soil, probe, or power/wiring arrangement.
 
 Moisture monitoring does **not** automatically start the pump. Manual START/STOP, ten-second shutoff, Wi-Fi setup, and temperature monitoring remain in place.
 
