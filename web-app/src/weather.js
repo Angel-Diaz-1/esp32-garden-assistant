@@ -6,6 +6,8 @@ const weatherConditions = document.querySelector('#weather-conditions');
 const weatherUpdated = document.querySelector('#weather-updated');
 const weatherMap = document.querySelector('#weather-map');
 const weatherLayer = document.querySelector('#weather-layer');
+const weatherModeToggle = document.querySelector('#plant-type-toggle');
+const weatherFeedback = document.querySelector('#weather-feedback');
 const weatherFields = Object.fromEntries(['temperature', 'humidity', 'precipitation', 'wind']
   .map(key => [key, document.querySelector(`#weather-${key}`)]));
 let weatherOutdoor = false;
@@ -13,12 +15,17 @@ let weatherGeneration = 0;
 let weatherCoordinates = null;
 let weatherRefresh;
 
+function weatherNotice(message) {
+  weatherMessage.textContent = message;
+  if (weatherFeedback) weatherFeedback.textContent = message;
+}
+
 function resetWeather(message) {
   weatherLocation.textContent = 'Outdoor weather';
   weatherConditions.textContent = 'Enter your plant ZIP code to load local conditions.';
   weatherUpdated.textContent = '';
   for (const field of Object.values(weatherFields)) field.textContent = '—';
-  weatherMessage.textContent = message;
+  weatherNotice(message);
 }
 
 function refreshWeatherMap() {
@@ -29,7 +36,7 @@ function refreshWeatherMap() {
   weatherMap.title = weatherCoordinates ? `Weather forecast map for ${weatherLocation.textContent}` : 'United States weather forecast overview';
 }
 
-function setOutdoorWeatherMode(enabled) {
+function setOutdoorWeatherMode(enabled, autoLoad = true) {
   weatherOutdoor = enabled;
   weatherGeneration++;
   clearTimeout(weatherRefresh);
@@ -38,12 +45,17 @@ function setOutdoorWeatherMode(enabled) {
   weatherPanel.hidden = !enabled;
   if (enabled) {
     refreshWeatherMap();
-    if (/^\d{5}$/.test(zipCodeInput.value.trim())) loadOutdoorWeather();
+    if (autoLoad && /^\d{5}$/.test(zipCodeInput.value.trim())) loadOutdoorWeather();
   } else weatherMap.removeAttribute('src');
 }
 
 async function loadOutdoorWeather() {
-  if (!weatherOutdoor) return;
+  if (!weatherOutdoor) {
+    // Recover if an older cached app script toggled the form without notifying
+    // weather.js. A visible weather button must never silently do nothing.
+    if (weatherModeToggle?.getAttribute('aria-pressed') === 'true') setOutdoorWeatherMode(true, false);
+    else { weatherNotice('Select Outdoor plant mode to show local weather.'); return; }
+  }
   if (!zipCodeInput.checkValidity() || !/^\d{5}$/.test(zipCodeInput.value.trim())) {
     zipCodeInput.reportValidity();
     resetWeather('Enter a valid 5-digit US ZIP code.');
@@ -65,7 +77,7 @@ async function loadOutdoorWeather() {
     weatherFields.precipitation.textContent = `${data.precipitation.toFixed(1)} mm`;
     weatherFields.wind.textContent = `${data.windMph.toFixed(1)} mph`;
     weatherUpdated.textContent = `Conditions: ${data.time.replace('T', ' ')} (${data.timezone}) · refreshes every 10 minutes`;
-    weatherMessage.textContent = data.rain > 0 ? 'Rain reported near the plant. Water-saving mode can skip watering.' : 'No rain reported in the current conditions.';
+    weatherNotice(data.rain > 0 ? 'Rain reported near the plant. Water-saving mode can skip watering.' : 'No rain reported in the current conditions.');
     refreshWeatherMap();
     weatherRefresh = setTimeout(loadOutdoorWeather, 600000);
   } catch (error) {
@@ -76,6 +88,11 @@ async function loadOutdoorWeather() {
   }
 }
 
+// Own the weather lifecycle here, rather than depending on a hook in app.js.
+// app.js registers first and updates aria-pressed before this listener runs.
+weatherModeToggle?.addEventListener('click', () => {
+  setOutdoorWeatherMode(weatherModeToggle.getAttribute('aria-pressed') === 'true');
+});
 weatherLoad.addEventListener('click', loadOutdoorWeather);
 weatherLayer.addEventListener('change', refreshWeatherMap);
 zipCodeInput.addEventListener('keydown', event => {
@@ -89,3 +106,4 @@ zipCodeInput.addEventListener('input', () => {
   resetWeather('ZIP changed · click Show local weather.');
   refreshWeatherMap();
 });
+setOutdoorWeatherMode(weatherModeToggle?.getAttribute('aria-pressed') === 'true');

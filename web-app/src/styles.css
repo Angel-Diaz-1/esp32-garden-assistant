@@ -56,6 +56,14 @@
 .temperature-value { margin: 0 0 10px; font-size: clamp(18px, 5vw, 24px); font-weight: 600; font-variant-numeric: tabular-nums; }
 .temperature-card .field-help { margin-bottom: 0; font-size: 14px; }
 .temperature-value[data-state="unavailable"] { color: var(--muted); }
+.moisture-label { display: inline-block; margin: 0 0 10px; padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.moisture-label[data-state="dry"] { background: #fff0d2; color: #754300; border-color: #cc9c44; }
+.moisture-label[data-state="moist"] { background: #e0f0e2; color: #205b31; border-color: #75a680; }
+.moisture-label[data-state="wet"] { background: #e1edf9; color: #174d7b; border-color: #7fa7cb; }
+.moisture-label[data-state="unavailable"], .moisture-label[data-state="uncalibrated"] { color: var(--muted); }
+:root[data-theme="dark"] .moisture-label[data-state="dry"] { background: #49371a; color: #ffdc9b; border-color: #b58a43; }
+:root[data-theme="dark"] .moisture-label[data-state="moist"] { background: #244b30; color: #b5ebc1; border-color: #75a680; }
+:root[data-theme="dark"] .moisture-label[data-state="wet"] { background: #203e59; color: #c2e2ff; border-color: #7fa7cb; }
 .sensor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 420px; margin: 0 auto 24px; }
 .sensor-grid .temperature-card { width: 100%; min-width: 0; max-width: none; margin: 0; padding: 16px 12px; }
 .sensor-grid .temperature-value { font-size: clamp(16px, 4vw, 20px); overflow-wrap: anywhere; }

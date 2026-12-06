@@ -31,6 +31,12 @@ Serial Monitor and the board-local page also show moisture. Raw ADC values are *
 
 Moisture monitoring does **not** automatically start the pump. Manual START/STOP, ten-second shutoff, Wi-Fi setup, and temperature monitoring remain in place.
 
+## Dry / Moist / Wet labels
+
+The website displays a text badge beside the calibrated reading: **Dry** below 30%, **Moist** from 30% to below 70%, and **Wet** at 70% or above on the initial reading. These are starting thresholds on this sensor's relative scale, not universal plant-health recommendations. Tune `moistureDryThreshold` and `moistureWetThreshold` in `web-app/src/moisture.js` for your plant and soil.
+
+A three-percentage-point buffer reduces flicker: once Dry, the label stays Dry until at least 33%; once Wet, it stays Wet until below 67%. Large changes can move directly between Dry and Wet. Raw/uncalibrated readings show **Calibration needed**, and unavailable or stale readings show **Unavailable**. The prior classification resets after missing data, disconnection, or calibration loss. Text accompanies the colors in both light and dark themes. These labels do not change the pump controls or create automatic watering.
+
 ## API and checks
 
 `/api/status` adds `moistureAvailable`, `moistureRaw`, `moistureCalibrated`, and `moisturePercent`. Unavailable readings and uncalibrated percentages use JSON `null`. The website clears moisture on network loss, address changes, missing/old firmware, or stale responses, and restores it after fresh data arrives. Existing firmware continues to report temperature and pump state but needs this update for moisture.

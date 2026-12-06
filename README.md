@@ -12,6 +12,8 @@ Use **Hide IP address** to mask the address field for screen sharing; **Show IP 
 
 **Soil moisture** appears beside temperature using a capacitive v1.2 probe: VCC → 3V3, GND → GND, AOUT → GPIO34. No additional MOSFET or library is needed. Upload the moisture-enabled sketch first. The display shows live raw ADC data until you enter your measured dry/wet calibration values, then shows a relative percentage. See the [moisture wiring and calibration guide](docs/soil-moisture-sensor.md).
 
+Calibrated readings also show **Dry / Moist / Wet** badges using starting thresholds of 30% and 70%, with a three-point buffer to prevent flicker. Raw readings show **Calibration needed**; missing or stale data shows **Unavailable**. Thresholds are configurable in `web-app/src/moisture.js` and should be tuned for the plant/soil. Labels do not automatically water the plant.
+
 Upload the updated firmware, enter its current IP, and click **Connect board**. **Water for 10 seconds** sends a real ON command; **Stop pump** sends OFF without a weather check. Status confirms the board's commanded output, not measured water flow. A lost reply leaves the pump state uncertain and is never automatically retried. Use the plant type button to switch between indoor and outdoor settings. For an outdoor plant, water-saving mode checks the plant's US ZIP code against current rain from Open-Meteo and skips START when rain is detected. ZIP-code lookup uses Zippopotam.us. A weather lookup failure is reported and watering continues without the rain check.
 
 The GitHub Actions workflow deploys `web-app/` to GitHub Pages after changes are pushed to `main` (or when manually triggered). Once deployment succeeds, the site is available at <https://angel-diaz-1.github.io/esp32-garden-assistant/>.
