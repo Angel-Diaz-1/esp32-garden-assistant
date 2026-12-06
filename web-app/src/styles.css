@@ -143,22 +143,30 @@ button:disabled { opacity: .65; cursor: wait; }
 /* Reserve feedback space so a click does not shift the button. */
 .status { min-height: 44px; margin: 22px auto 0; max-width: 320px; font-size: 13px; line-height: 1.6; color: var(--muted); }
 
-/* The native button keeps keyboard activation and a visible focus outline. */
-.theme-toggle {
+.app-controls {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
+  margin-bottom: 28px;
+}
+
+.theme-toggle, .install-button {
   width: auto;
   min-height: 44px;
-  margin: 0 auto 28px;
   padding: 8px 14px;
   background: var(--secondary);
   color: var(--text);
   font-size: 14px;
   box-shadow: none;
 }
-.theme-toggle:hover { background: var(--secondary-hover); }
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.theme-toggle:hover, .install-button:hover { background: var(--secondary-hover); }
 .theme-switch {
   width: 36px;
   height: 22px;

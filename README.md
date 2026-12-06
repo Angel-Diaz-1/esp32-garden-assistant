@@ -18,6 +18,15 @@ Upload the updated firmware, enter its current IP, and click **Connect board**. 
 
 The GitHub Actions workflow deploys `web-app/` to GitHub Pages after changes are pushed to `main` (or when manually triggered). Once deployment succeeds, the site is available at <https://angel-diaz-1.github.io/esp32-garden-assistant/>.
 
+## Install on a phone
+
+Open the [Garden Assistant website](https://angel-diaz-1.github.io/esp32-garden-assistant/) on your phone.
+
+- On **Android**, in Chrome, tap **Install app** on the page when it appears, or choose **⋮ → Install and create shortcut → Install**. [Chrome Help](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid)
+- On **iPhone**, in Safari, open **Share → Add to Home Screen**, turn on **Open as Web App** if shown, and tap **Add**. [Apple Support](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios)
+
+Open **Garden Assistant** from the home screen. It uses the same website controls for watering, sensor readings, and local weather. Board features require a browser that supports access to the ESP32 on your Wi-Fi network. Weather and the forecast map require internet access. Supported browsers can reopen the interface offline after a successful online visit.
+
 ## Outdoor weather and map
 
 Switch **Plant type** to **Outdoor** to open a weather panel occupying the right half of the desktop screen; the ESP32 controls remain on the left. On phones/tablets the panel stacks below the controls. A US forecast overview appears immediately. Enter the plant's five-digit US ZIP code and click **Show local weather** (or press Enter) to load local air temperature, humidity, precipitation, wind, conditions time, and location. The map centers on that location with selectable **Rain forecast**, **Temperature**, and **Wind** layers. Conditions refresh every ten minutes while outdoor mode is active. Switching indoors hides and unloads the map.
@@ -30,8 +39,12 @@ The existing water-saving START check still requests current rain independently 
 
 ```text
 web-app/
-  index.html       Page structure and accessible watering control
+  index.html           Page structure and accessible watering control
+  manifest.webmanifest Home-screen app metadata
+  service-worker.js    Offline copies of website files
+  icons/               Home-screen app icons
   src/
+    install.js     Browser installation prompt and service worker setup
     styles.css     Responsive page styling
     app.js         Pump commands, acknowledgement, and rain-aware START
     theme.js       Theme initialization and saved light/dark preference

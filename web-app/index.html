@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Manual watering control for the ESP32 Garden Assistant." />
     <title>Garden Assistant</title>
+    <meta name="theme-color" content="#f1f5ed" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/garden-180.png" />
     <script src="./src/theme.js?v=moisture-labels-1"></script>
     <link rel="stylesheet" href="./src/styles.css?v=moisture-labels-1" />
     <!-- Defer waits until the HTML is ready before attaching the button listener. -->
@@ -16,13 +19,17 @@
     <script src="./src/weather-client.js?v=moisture-labels-1" defer></script>
     <script src="./src/app.js?v=moisture-labels-1" defer></script>
     <script src="./src/weather.js?v=moisture-labels-1" defer></script>
+    <script src="./src/install.js" defer></script>
   </head>
   <body>
     <main class="watering-card" aria-labelledby="page-title">
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
-        <span class="theme-switch" aria-hidden="true"></span>
-        Dark mode
-      </button>
+      <div class="app-controls">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+          <span class="theme-switch" aria-hidden="true"></span>
+          Dark mode
+        </button>
+        <button id="install-app" class="install-button" type="button" hidden>Install app</button>
+      </div>
       <span class="plant-mark" aria-hidden="true">&#127793;</span>
       <p class="eyebrow">ESP32 GARDEN ASSISTANT</p>
       <h1 id="page-title">A little care.<br />A greener day.</h1>
