@@ -16,6 +16,14 @@ Upload the updated firmware, enter its current IP, and click **Connect board**. 
 
 The GitHub Actions workflow deploys `web-app/` to GitHub Pages after changes are pushed to `main` (or when manually triggered). Once deployment succeeds, the site is available at <https://angel-diaz-1.github.io/esp32-garden-assistant/>.
 
+## Outdoor weather and map
+
+Switch **Plant type** to **Outdoor** to open a weather panel occupying the right half of the desktop screen; the ESP32 controls remain on the left. On phones/tablets the panel stacks below the controls. A US forecast overview appears immediately. Enter the plant's five-digit US ZIP code and click **Show local weather** (or press Enter) to load local air temperature, humidity, precipitation, wind, conditions time, and location. The map centers on that location with selectable **Rain forecast**, **Temperature**, and **Wind** layers. Conditions refresh every ten minutes while outdoor mode is active. Switching indoors hides and unloads the map.
+
+Conditions use [Open-Meteo](https://open-meteo.com/en/docs), ZIP coordinates use Zippopotam.us, and the interactive map uses [Windy's supported embed](https://embed.windy.com/config/map). No API key or ESP32 firmware update is required. ZIP codes/coordinates go to those services; no automatic browser geolocation is requested. Forecast layers can differ from current conditions, and weather-model air temperature is separate from the physical DS18B20 probe reading. Network failures clear the conditions and offer retry; a third-party map may be blocked by network/privacy settings, so a direct Windy link is provided.
+
+The existing water-saving START check still requests current rain independently when watering is requested. STOP never waits for weather. Weather lookup failures retain the existing warning-and-continue watering behavior. The weather panel itself does not send pump commands. The board IP field starts empty, preserving the earlier privacy fix.
+
 ## Project layout
 
 ```text

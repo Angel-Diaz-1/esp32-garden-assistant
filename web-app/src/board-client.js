@@ -4,7 +4,7 @@
     // Accept only private IPv4 addresses: never send checks to arbitrary websites.
     const parts = address.trim().split('.');
     if (parts.length !== 4 || parts.some(p => !/^\d{1,3}$/.test(p) || Number(p) > 255)) {
-      throw new Error('Enter the board’s local IPv4 address, such as 10.0.0.44.');
+      throw new Error('Enter the board’s local IPv4 address from Serial Monitor.');
     }
     const [a, b] = parts.map(Number);
     if (!(a === 10 || (a === 192 && b === 168) || (a === 172 && b >= 16 && b <= 31))) {
