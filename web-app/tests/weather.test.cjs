@@ -56,9 +56,10 @@ test('forecast embed is restricted to the trusted host and supported layers', ()
 function ui(fetchWeather) {
   const ids = ['weather-panel', 'weather-load', 'weather-message', 'weather-location', 'weather-conditions',
     'weather-updated', 'weather-map', 'weather-layer', 'weather-temperature', 'weather-humidity',
-    'weather-precipitation', 'weather-wind'];
+    'weather-precipitation', 'weather-wind', 'plant-type-toggle', 'weather-feedback'];
   const elements = Object.fromEntries(ids.map(id => [id, { hidden: true, value: id === 'weather-layer' ? 'rain' : '',
-    listeners: {}, textContent: '', src: '', addEventListener(type, fn) { this.listeners[type] = fn; },
+    listeners: {}, attributes: {}, textContent: '', src: '', addEventListener(type, fn) { this.listeners[type] = fn; },
+    getAttribute(name) { return this.attributes[name]; },
     removeAttribute(name) { this[name] = ''; } }]));
   const zip = { value: '', listeners: {}, checkValidity() { return /^\d{5}$/.test(this.value); }, reportValidity() {},
     addEventListener(type, fn) { this.listeners[type] = fn; } };
@@ -118,4 +119,29 @@ test('weather failure clears current conditions and leaves retry available', asy
   assert.match(view.elements['weather-message'].textContent, /offline/);
   assert.equal(view.elements['weather-temperature'].textContent, '—');
   assert.equal(view.elements['weather-load'].disabled, false);
+  assert.match(view.elements['weather-feedback'].textContent, /offline/);
+});
+
+test('weather button recovers from an older cached app script with no weather hook', async () => {
+  const view = ui(async () => sample);
+  // Older app.js reveals the settings and updates the toggle, but never calls weather.js.
+  view.elements['plant-type-toggle'].attributes['aria-pressed'] = 'true';
+  view.zip.value = '33445';
+  await view.load();
+  assert.equal(view.elements['weather-panel'].hidden, false);
+  assert.equal(view.classes['outdoor-mode'], true);
+  assert.equal(view.elements['weather-location'].textContent, sample.location);
+  assert.match(view.elements['weather-feedback'].textContent, /Rain reported/);
+});
+
+test('outdoor lifecycle listens directly to the plant toggle, independent of pump code', () => {
+  const view = ui(async () => sample);
+  const toggle = view.elements['plant-type-toggle'];
+  toggle.attributes['aria-pressed'] = 'true';
+  toggle.listeners.click();
+  assert.equal(view.elements['weather-panel'].hidden, false);
+  toggle.attributes['aria-pressed'] = 'false';
+  toggle.listeners.click();
+  assert.equal(view.elements['weather-panel'].hidden, true);
+  assert.equal(view.elements['weather-map'].src, '');
 });

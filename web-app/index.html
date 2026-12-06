@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Manual watering control for the ESP32 Garden Assistant." />
     <title>Garden Assistant</title>
-    <script src="./src/theme.js"></script>
-    <link rel="stylesheet" href="./src/styles.css" />
+    <script src="./src/theme.js?v=weather-fix-1"></script>
+    <link rel="stylesheet" href="./src/styles.css?v=weather-fix-1" />
     <!-- Defer waits until the HTML is ready before attaching the button listener. -->
-    <script src="./src/board-client.js" defer></script>
-    <script src="./src/privacy.js" defer></script>
-    <script src="./src/temperature.js" defer></script>
-    <script src="./src/moisture.js" defer></script>
-    <script src="./src/board-status.js" defer></script>
-    <script src="./src/weather-client.js" defer></script>
-    <script src="./src/app.js" defer></script>
-    <script src="./src/weather.js" defer></script>
+    <script src="./src/board-client.js?v=weather-fix-1" defer></script>
+    <script src="./src/privacy.js?v=weather-fix-1" defer></script>
+    <script src="./src/temperature.js?v=weather-fix-1" defer></script>
+    <script src="./src/moisture.js?v=weather-fix-1" defer></script>
+    <script src="./src/board-status.js?v=weather-fix-1" defer></script>
+    <script src="./src/weather-client.js?v=weather-fix-1" defer></script>
+    <script src="./src/app.js?v=weather-fix-1" defer></script>
+    <script src="./src/weather.js?v=weather-fix-1" defer></script>
   </head>
   <body>
     <main class="watering-card" aria-labelledby="page-title">
@@ -57,6 +57,7 @@
         <input id="zip-code" name="zip-code" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="e.g. 90210" aria-describedby="zip-help" />
         <p id="zip-help" class="field-help">US ZIP code, used to check current local rain.</p>
         <button id="weather-load" class="plant-type-toggle" type="button">Show local weather</button>
+        <p id="weather-feedback" class="field-help" role="status" aria-live="polite">Enter a ZIP code, then click Show local weather.</p>
         <label class="saving-option" for="water-saving-toggle">
           <input id="water-saving-toggle" type="checkbox" />
           <span>Water-saving mode</span>
