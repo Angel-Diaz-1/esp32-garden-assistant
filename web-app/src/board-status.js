@@ -2,6 +2,17 @@
 const boardForm = document.querySelector('#board-form');
 const boardAddress = document.querySelector('#board-address');
 const boardStatus = document.querySelector('#board-status');
+const localBoardLink = document.querySelector('#local-board-link');
+function updateLocalBoardLink() {
+  if (!localBoardLink) return;
+  try {
+    localBoardLink.href = GardenBoard.boardUrl(boardAddress.value).replace('/api/status', '/');
+    localBoardLink.hidden = false;
+  } catch {
+    localBoardLink.hidden = true;
+    localBoardLink.removeAttribute('href');
+  }
+}
 let boardConnected = false;
 let boardGeneration = 0;
 let boardPoll;
@@ -21,6 +32,7 @@ function showBoardStatus(state, message) {
 // Changing the target invalidates pending results, so an old board cannot turn
 // the indicator green after the user starts checking another address.
 boardAddress.addEventListener('input', () => {
+  updateLocalBoardLink();
   boardGeneration++;
   clearTimeout(boardPoll);
   boardTarget = null;
@@ -30,6 +42,7 @@ boardAddress.addEventListener('input', () => {
 
 boardForm.addEventListener('submit', event => {
   event.preventDefault();
+  updateLocalBoardLink();
   const generation = ++boardGeneration;
   const address = boardAddress.value.trim();
   boardTarget = address;
