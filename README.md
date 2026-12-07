@@ -23,7 +23,6 @@ The GitHub Actions workflow deploys `web-app/` to GitHub Pages after changes are
 Open the [Garden Assistant website](https://angel-diaz-1.github.io/esp32-garden-assistant/) on your phone.
 
 - On **Android**, in Chrome, tap **Install app** on the page when it appears, or choose **⋮ → Install and create shortcut → Install**. [Chrome Help](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid)
-- On **iPhone**, in Safari, open **Share → Add to Home Screen**, turn on **Open as Web App** if shown, and tap **Add**. [Apple Support](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios)
 
 Open **Garden Assistant** from the home screen. It uses the same website controls for watering, sensor readings, and local weather. Board features require a browser that supports access to the ESP32 on your Wi-Fi network. Weather and the forecast map require internet access. Supported browsers can reopen the interface offline after a successful online visit.
 
