@@ -33,3 +33,9 @@ Browser support matters: current Chrome supports permission-gated HTTPS-to-local
 Confirm the driver Sig LED and pump respond to START and STOP, then verify automatic shutoff after 10 seconds. Repeat with Serial OFF, Wi-Fi loss, and page reload. Remove the temperature probe and confirm pump control still works. Check that incorrect IPs, older firmware, denied browser permission, and power loss produce an error/unknown state rather than a success claim.
 
 Automated tests run with `node --test web-app/tests/*.test.cjs`; they simulate the board and cannot verify actual hardware, school network permissions, or water flow.
+
+## Safari and iPhone local controls
+
+Safari may block the HTTPS GitHub Pages dashboard from fetching an HTTP ESP32 address. CORS headers alone cannot bypass that browser restriction. On the same Wi-Fi, enter the board IP in the website and choose **open local board controls**. This navigates directly to the ESP32 over HTTP; it does not require a successful hosted connection check.
+
+The local page provides the existing 10-second watering and Stop controls, temperature, and soil readings. Upload the updated sketch to enable automatic page refresh every two seconds. Older sketches still provide the local controls with manual refresh. The local page does not include the hosted weather map. If the local page also fails to open, check the current IP, board power, and Wi-Fi client isolation.

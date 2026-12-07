@@ -86,7 +86,7 @@ test('board polling updates temperature, clears it on failure, and recovers ever
   const fields = Object.fromEntries(['#board-form', '#board-address', '#board-status'].map(id => [id, element()]));
   const tempDocument = ui.context.document;
   const priorQuery = tempDocument.querySelector;
-  tempDocument.querySelector = id => fields[id] || priorQuery(id);
+  tempDocument.querySelector = id => fields[id] || (id === '#local-board-link' ? null : priorQuery(id));
   let fail = false;
   let next;
   let interval;
