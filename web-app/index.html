@@ -15,7 +15,7 @@
     <script src="./src/privacy.js?v=moisture-labels-1" defer></script>
     <script src="./src/temperature.js?v=moisture-labels-1" defer></script>
     <script src="./src/moisture.js?v=moisture-labels-1" defer></script>
-    <script src="./src/board-status.js?v=moisture-labels-1" defer></script>
+    <script src="./src/board-status.js?v=safari-local-1" defer></script>
     <script src="./src/weather-client.js?v=moisture-labels-1" defer></script>
     <script src="./src/app.js?v=moisture-labels-1" defer></script>
     <script src="./src/weather.js?v=moisture-labels-1" defer></script>
@@ -44,6 +44,7 @@
         <p id="board-help" class="field-help">Use the IP shown in Serial Monitor. Stay on the same Wi-Fi and allow local-network access when prompted.</p>
       </form>
       <p id="board-status" class="board-status" role="status" aria-live="polite" data-state="disconnected">Board not checked</p>
+      <p class="field-help">Safari may block connections from this HTTPS website to the board. Enter a valid board IP above, then <a id="local-board-link" hidden target="_blank" rel="noopener noreferrer">open local board controls</a> on the same Wi-Fi. The local page provides pump controls and sensor readings.</p>
       <div class="sensor-grid">
         <section class="temperature-card" aria-labelledby="temperature-heading">
           <h2 id="temperature-heading">Plant temperature</h2>

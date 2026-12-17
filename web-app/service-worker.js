@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const cachePrefix = `garden-assistant:${scope}:`;
-const cacheName = `${cachePrefix}v1`;
+const cacheName = `${cachePrefix}v2`;
 const indexUrl = new URL('index.html', scope).href;
 const shellUrls = new Set([
   'index.html',

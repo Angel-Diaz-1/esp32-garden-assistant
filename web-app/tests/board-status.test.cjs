@@ -48,6 +48,29 @@ function ui(checker) {
 }
 const flush = () => new Promise(resolve => setImmediate(resolve));
 
+test('local fallback validates addresses and remains available after hosted fetch fails', async () => {
+  const link = { hidden: true, removeAttribute() { delete this.href; } };
+  const fields = Object.fromEntries(['#board-form', '#board-address', '#board-status'].map(id => [id, {
+    value: '10.0.0.44', dataset: {}, listeners: {},
+    addEventListener(event, callback) { this.listeners[event] = callback; },
+  }]));
+  const context = vm.createContext({
+    document: { querySelector: id => id === '#local-board-link' ? link : fields[id] },
+    GardenBoard: { boardUrl, check: async () => { throw new Error('blocked'); } },
+    setTimeout() {}, clearTimeout() {},
+  });
+  vm.runInContext(fs.readFileSync(require.resolve('../src/board-status.js'), 'utf8'), context);
+  fields['#board-form'].listeners.submit({ preventDefault() {} });
+  await flush();
+  assert.equal(link.href, 'http://10.0.0.44/');
+  assert.equal(link.hidden, false);
+  assert.equal(fields['#board-status'].dataset.state, 'disconnected');
+  fields['#board-address'].value = '8.8.8.8';
+  fields['#board-address'].listeners.input();
+  assert.equal(link.hidden, true);
+  assert.equal(link.href, undefined);
+});
+
 test('indicator connects only on success, drops after failure, and recovers', async () => {
   let fail = false;
   const view = ui(async () => { if (fail) throw new Error('network'); return valid; });

@@ -388,7 +388,7 @@ void serviceSerial() {
 void sendPumpPage() {
   String page = F("<!doctype html><html lang='en'><meta charset='utf-8'>"
     "<meta name='viewport' content='width=device-width, initial-scale=1'>"
-    "<title>Garden pump</title><body><h1>Garden pump</h1>"
+    "<meta http-equiv='refresh' content='2'><title>Garden pump</title><body><h1>Garden pump</h1>"
     "<p>PASS: Your browser reached the ESP32 over local Wi-Fi!</p>"
     "<p>Commanded pump state: <strong>");
   page += pumpOn ? "ON" : "OFF";
@@ -406,7 +406,7 @@ void sendPumpPage() {
     else page += " (calibration needed for %)";
   } else page += F("Unavailable / check GPIO34 and sensor wiring.");
   page += F("</strong></p><p>ON runs for up to 10 seconds. "
-    "Keep the pump submerged. Refresh to update the displayed state.</p>"
+    "Keep the pump submerged. This page refreshes every 2 seconds.</p>"
     "<form method='post' action='/pump/on'><button>Turn pump ON</button></form>"
     "<br><form method='post' action='/pump/off'><button>Turn pump OFF</button></form>"
     "<p><a href='/'>Refresh status</a></p></body></html>");
